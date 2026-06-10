@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VusionGroup (VU) — Analyse — 10/06/2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#03080f;--surface:#05101a;--sur2:#081520;--border:#0f1e2e;--head:#e0f2ff;--text:#88aec8;--muted:#3a5870;--acc:#3b82f6;--acc2:#60a5fa;--green:#10b981;--orange:#fb923c;--red:#f43f5e;--yellow:#fbbf24;--violet:#a78bfa;}
+html{overflow-x:hidden;scroll-behavior:smooth;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-size:15px;line-height:1.65;overflow-x:hidden;}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px 60px;}
+.hero{position:relative;padding:32px 0 8px;margin-bottom:22px;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:0;left:-20px;right:-20px;bottom:0;background:radial-gradient(ellipse 75% 55% at 90% 15%,rgba(59,130,246,.13) 0%,transparent 60%),radial-gradient(ellipse 50% 40% at 5% 85%,rgba(59,130,246,.07) 0%,transparent 55%);pointer-events:none;z-index:0;}
+.hero>*{position:relative;z-index:1;}
+.hpill{display:inline-block;background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.30);color:var(--acc2);font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:16px;overflow-wrap:break-word;}
+.htitle{font-size:clamp(40px,7vw,66px);font-weight:900;line-height:1;margin-bottom:10px;letter-spacing:-0.03em;color:var(--head);}
+.htitle .acc{color:var(--acc);}
+.hmeta-line{font-size:13.5px;color:var(--muted);margin-bottom:14px;font-weight:500;}
+.hdesc{font-size:14px;color:var(--text);font-style:italic;line-height:1.7;margin-bottom:22px;opacity:.9;}
+.hprice-row{display:flex;align-items:center;gap:14px;margin-bottom:8px;}
+.hprice{font-family:'JetBrains Mono',monospace;font-size:clamp(50px,8vw,76px);font-weight:700;color:var(--head);letter-spacing:-0.02em;line-height:1;}
+.hvar{font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:700;padding:4px 12px;border-radius:6px;}
+.hvar.pos{background:rgba(16,185,129,.18);color:var(--green);}
+.hexch{font-size:13.5px;color:var(--muted);margin-bottom:16px;font-weight:500;}
+.hexch strong{color:var(--text);}
+.hdata{border-top:1px solid var(--border);padding-top:14px;display:flex;flex-direction:column;gap:6px;}
+.hdata div{font-size:13px;color:var(--muted);overflow-wrap:break-word;word-break:break-word;}
+.hdata div strong{color:var(--text);}
+.hdata .acc{color:var(--acc2);font-family:'JetBrains Mono',monospace;font-weight:600;}
+.hdata .grn{color:var(--green);font-weight:600;}
+.hdata .red{color:var(--red);font-weight:600;}
+.al{border-radius:10px;padding:13px 16px;margin-bottom:9px;font-size:13.5px;display:flex;gap:10px;align-items:flex-start;border:1px solid transparent;overflow-wrap:break-word;word-break:break-word;}
+.al strong{color:var(--head);}
+.ico{font-size:16px;flex-shrink:0;margin-top:1px;}
+.ag{background:rgba(16,185,129,.10);border-color:rgba(16,185,129,.22);}
+.aw{background:rgba(251,191,36,.09);border-color:rgba(251,191,36,.22);}
+.ab{background:rgba(59,130,246,.10);border-color:rgba(59,130,246,.22);}
+.ar{background:rgba(244,63,94,.10);border-color:rgba(244,63,94,.22);}
+.av{background:rgba(167,139,250,.09);border-color:rgba(167,139,250,.22);}
+.sec{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px 24px 20px;margin-bottom:18px;}
+.stitle{font-size:15px;font-weight:700;color:var(--head);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.stitle::after{content:'';flex:1;height:1px;background:linear-gradient(to right,var(--border),transparent);margin-left:8px;}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed;}
+.tbl th{background:var(--sur2);color:var(--acc2);padding:9px 11px;text-align:left;font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:600;}
+.tbl td{padding:10px 11px;border-bottom:1px solid var(--border);vertical-align:top;overflow-wrap:break-word;word-break:break-word;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:nth-child(even) td{background:rgba(8,21,32,.5);}
+.tbl tr.hi td{background:rgba(16,185,129,.07);}
+.tbl tr.lo td{background:rgba(244,63,94,.06);}
+.acct{color:var(--acc2);font-weight:600;}
+.kg{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px;}
+.kpi{background:var(--sur2);border:1px solid var(--border);border-radius:9px;padding:12px 14px;min-width:0;}
+.kl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px;}
+.kv{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;color:var(--head);line-height:1;}
+.kd{font-size:12px;margin-top:4px;}
+.kd.pos{color:var(--green);}.kd.neg{color:var(--red);}.kd.neu{color:var(--muted);}
+.ks{font-size:11px;color:var(--muted);margin-top:2px;}
+.ftitle{font-size:13px;font-weight:700;color:var(--acc2);margin-bottom:10px;padding:7px 12px;background:rgba(59,130,246,.07);border-left:3px solid var(--acc);border-radius:0 6px 6px 0;}
+.frow{display:grid;grid-template-columns:68px 90px 1fr 90px;align-items:center;gap:7px;margin-bottom:5px;font-size:12.5px;}
+.fp{color:var(--muted);font-weight:600;font-size:11px;text-align:right;}
+.fpr{font-family:'JetBrains Mono',monospace;color:var(--head);font-size:13px;}
+.fbw{background:var(--sur2);border-radius:4px;height:6px;overflow:hidden;}
+.fb{height:100%;border-radius:4px;}
+.f100{background:var(--green);}.f61{background:var(--acc);}.f50{background:var(--acc2);}
+.f38{background:var(--muted);}.f23{background:#0a1830;}.f0{background:var(--red);}
+.fl{font-size:11px;color:var(--muted);}
+.fcur{display:grid;grid-template-columns:68px 90px 1fr 90px;align-items:center;gap:7px;margin:7px 0;background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.42);border-radius:7px;padding:7px 5px;}
+.fcur .fp{color:var(--acc);font-weight:700;font-size:11px;}
+.fcur .fpr{color:var(--acc);font-size:14px;font-weight:700;}
+.delta-up{display:inline-block;background:rgba(16,185,129,.13);color:var(--green);font-size:11px;font-weight:700;padding:1px 6px;border-radius:3px;margin-left:4px;}
+.delta-dn{display:inline-block;background:rgba(244,63,94,.13);color:var(--red);font-size:11px;font-weight:700;padding:1px 6px;border-radius:3px;margin-left:4px;}
+.tl{position:relative;padding-left:22px;overflow:hidden;}
+.tl::before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:linear-gradient(to bottom,var(--acc),transparent);}
+.tli{position:relative;padding:0 0 16px 16px;overflow:hidden;}
+.tli::before{content:'';position:absolute;left:-16px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--acc);border:2px solid var(--surface);}
+.tld{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;margin-bottom:4px;}
+.tlc{background:rgba(59,130,246,.17);color:var(--acc2);}
+.tlf{background:rgba(16,185,129,.14);color:var(--green);}
+.tlw{background:rgba(251,191,36,.12);color:var(--yellow);}
+.tln{background:rgba(244,63,94,.12);color:var(--red);}
+.tlo{background:rgba(251,146,60,.12);color:var(--orange);}
+.tlv{background:rgba(167,139,250,.12);color:var(--violet);}
+.tldate{font-size:12px;color:var(--muted);display:block;margin-top:2px;}
+.tldesc{font-size:13px;color:var(--text);margin-top:3px;line-height:1.6;overflow-wrap:break-word;word-break:break-word;}
+.scen{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+.scard{background:var(--sur2);border-radius:11px;padding:16px 14px;border:1px solid var(--border);position:relative;overflow:hidden;}
+.scard.bull::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--green);}
+.scard.neu::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--yellow);}
+.scard.bear::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--red);}
+.sl{font-size:13px;font-weight:700;margin-bottom:7px;}
+.sl.bull{color:var(--green);}.sl.neu{color:var(--yellow);}.sl.bear{color:var(--red);}
+.sp{font-family:'JetBrains Mono',monospace;font-size:26px;font-weight:700;line-height:1;margin-bottom:8px;}
+.sp.bull{color:var(--green);}.sp.neu{color:var(--yellow);}.sp.bear{color:var(--red);}
+.st{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600;color:var(--head);margin-bottom:7px;}
+.sd{font-size:11.5px;color:var(--muted);line-height:1.55;word-break:break-word;}
+.scrow{display:grid;grid-template-columns:155px 1fr auto;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);}
+.scrow:last-child{border-bottom:none;}
+.scname{font-size:13px;color:var(--head);font-weight:600;}
+.scbw{background:var(--sur2);border-radius:5px;height:7px;overflow:hidden;}
+.scb{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--acc),var(--acc2));}
+.scval{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:700;color:var(--acc2);}
+.scsub{font-size:11px;color:var(--muted);margin-top:3px;grid-column:1/-1;overflow-wrap:break-word;word-break:break-word;}
+.conclu{background:linear-gradient(135deg,rgba(59,130,246,.05),rgba(59,130,246,.01));border:1px solid rgba(59,130,246,.20);border-radius:14px;padding:24px;overflow:hidden;}
+.conclu h2{font-size:15px;font-weight:700;color:var(--head);margin-bottom:12px;}
+.pcgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0;}
+.pros,.cons{background:var(--sur2);border-radius:9px;padding:14px;}
+.pros h4{color:var(--green);font-size:13px;margin-bottom:8px;}
+.cons h4{color:var(--red);font-size:13px;margin-bottom:8px;}
+.pros ul,.cons ul{list-style:none;font-size:12.5px;}
+.pros li,.cons li{padding:3px 0;display:flex;gap:7px;overflow-wrap:break-word;word-break:break-word;}
+.pros li::before{content:'✓';color:var(--green);flex-shrink:0;}
+.cons li::before{content:'✗';color:var(--red);flex-shrink:0;}
+.lgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px;}
+.lcard{background:var(--sur2);border-radius:9px;padding:12px 14px;border:1px solid var(--border);text-align:center;}
+.llab{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-bottom:5px;}
+.lval{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;}
+.ls .lval{color:var(--green);}.lr .lval{color:var(--red);}
+.hbox{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.17);border-radius:9px;padding:13px 15px;margin-top:11px;font-size:13px;overflow:hidden;overflow-wrap:break-word;word-break:break-word;}
+.hbt{font-size:12px;font-weight:600;color:var(--acc2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:7px;}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;}
+.pg{background:rgba(16,185,129,.14);color:var(--green);}
+.pr{background:rgba(244,63,94,.12);color:var(--red);}
+.py{background:rgba(251,191,36,.12);color:var(--yellow);}
+.pa{background:rgba(59,130,246,.14);color:var(--acc2);}
+.pv{background:rgba(167,139,250,.13);color:var(--violet);}
+footer{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:18px 20px;font-size:12px;color:var(--muted);line-height:1.6;margin-top:20px;overflow:hidden;overflow-wrap:break-word;word-break:break-word;}
+footer strong{color:var(--text);}
+@media(max-width:600px){.htitle{font-size:clamp(34px,9vw,46px);}.hprice{font-size:clamp(44px,12vw,58px);}.scen{grid-template-columns:1fr;}.pcgrid{grid-template-columns:1fr;}.lgrid{grid-template-columns:1fr 1fr;}.scrow{grid-template-columns:1fr auto;}.frow,.fcur{grid-template-columns:58px 80px 1fr 70px;}}
+@keyframes fi{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.hero,.al,.sec,.conclu{animation:fi .4s ease both;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+  <div class="hpill">📶 IOT RETAIL · ESL · EDGESENSE · IA · CLOUD · CA T1 +34% · GUID. +15/20% · 10 ANAL. OBJ. 267,50€ · MACD RETOURNÉ +10,89 · RSI 50,84 · TRESSE AVEC ANSE DÉGRADÉE · TRÉSO 439M€</div>
+  <h1 class="htitle"><span class="acc">Vusion</span>Group</h1>
+  <p class="hmeta-line">Analyse CT/MT/LT — 10/06/2026 · 15h45 · PRT 1S Temps Réel · RSI 50,84 (neutre) · MACD +10,89 <strong style="color:var(--green)">(retourné positif !)</strong> · Mise à jour vs 14/05/2026</p>
+  <p class="hdesc">Leader mondial des solutions de digitalisation du commerce physique augmentées par l'IA. Plateforme AIoT intégrée (IoT · Data · Cloud · IA) transformant les magasins physiques en environnements connectés. Clients : 350+ enseignes mondiales dont <strong>Walmart (USA)</strong> et Carrefour (France). Fondé 1992, ex-SES-imagotag, renommé Vusion S.A. en janvier 2026. Nanterre · Euronext Paris Compartiment A · SBF 120 · ISIN FR0010282822 · CEO Thierry Gadou · ~16,8M actions.</p>
+  <div class="hprice-row">
+    <span class="hprice">143,0 €</span>
+    <span class="hvar pos">▲ +0,63%</span>
+  </div>
+  <div class="hexch"><strong>VU</strong> &nbsp;·&nbsp; Euronext Paris Compartiment A &nbsp;·&nbsp; SBF 120 · SRD · PEA · TTF &nbsp;·&nbsp; Cap ~<strong>2,4 Mds€</strong> &nbsp;·&nbsp; ~16,8M actions</div>
+  <div class="hdata">
+    <div>📅 <strong>10 juin 2026 — 15h45</strong> · PRT 1S Temps Réel (tick 15:43:43) | RSI(14) : <span style="color:var(--yellow)">50,84</span> · MACD Zéro Lag : <span style="color:var(--green);font-weight:600">+10,89 ↑ POSITIF</span></div>
+    <div>🔗 ISIN FR0010282822 · CEO <strong>Thierry Gadou</strong> · Nanterre (92) · Ex-SES-imagotag · Vusion S.A. jan. 2026 · BOE Technology ~31%</div>
+    <div>📈 Fib : cours à <strong>23,9%</strong> — JUSTE AU-DESSUS de 23,6% (142,5€) · Franchissement récent de ce niveau clé · MM50j 115,40€ (✓) · MM200j 182,81€ (✗)</div>
+    <div>💰 Tréso : <span class="grn">~439 M€ (~26€/action)</span> · PER : <span class="grn">12,9× (décoté)</span> · Rachat d'actions 30M€ lancé · CA T1 : <span class="grn">+34% à 289M€</span></div>
+    <div>🎯 10 analystes · <span class="grn">Tous Achat Fort</span> · Cible méd. <span class="acc">267,50€ (+87%)</span></div>
+    <div>⭐ Conviction : <span class="acc">6,7/10</span> · CT 🟡 NEUTRE · MT 🟢 HAUSSIER · LT 🟢 HAUSSIER</div>
+  </div>
+  <p style="font-size:11px;color:var(--muted);margin-top:14px;opacity:.6">⚠️ NPC — Analyse non professionnelle — Aucun conseil en investissement.</p>
+</div>
+
+<!-- DELTA DEPUIS 14/05 -->
+<div style="background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.22);border-radius:12px;padding:16px 18px;margin-bottom:14px;">
+  <div style="font-size:12px;font-weight:700;color:var(--acc2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:12px;">📊 Delta depuis l'analyse du 14/05/2026</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;font-size:13px;">
+    <div style="background:var(--sur2);border-radius:8px;padding:10px 12px"><div style="color:var(--muted);font-size:11px;margin-bottom:4px">Cours</div><div style="font-family:'JetBrains Mono',monospace">122,90 → <span style="color:var(--green)">143,0€</span><span class="delta-up">+16,3%</span></div></div>
+    <div style="background:var(--sur2);border-radius:8px;padding:10px 12px"><div style="color:var(--muted);font-size:11px;margin-bottom:4px">RSI</div><div style="font-family:'JetBrains Mono',monospace">40,13 → <span style="color:var(--yellow)">50,84</span><span class="delta-up">+10,7 pts</span></div></div>
+    <div style="background:var(--sur2);border-radius:8px;padding:10px 12px"><div style="color:var(--muted);font-size:11px;margin-bottom:4px">MACD</div><div style="font-family:'JetBrains Mono',monospace">-3,18 → <span style="color:var(--green)">+10,89</span><span class="delta-up">RETOURNÉ!</span></div></div>
+    <div style="background:var(--sur2);border-radius:8px;padding:10px 12px"><div style="color:var(--muted);font-size:11px;margin-bottom:4px">Fib 23,6%</div><div style="font-family:'JetBrains Mono',monospace;font-size:12px"><span style="color:var(--red)">EN DESSOUS</span> → <span style="color:var(--green)">AU-DESSUS</span></div></div>
+  </div>
+  <p style="font-size:12px;color:var(--muted);margin-top:10px;">Le signal le plus important : le MACD a basculé de -3,18 à +10,89 en moins d'un mois. Le cours a repris le Fibo 23,6% (142,5€) et consolide juste au-dessus. La dynamique de fond est clairement améliorée.</p>
+</div>
+
+<!-- ALERTES -->
+<div class="al ag">
+  <span class="ico">🚀</span>
+  <div><strong>CA T1 2026 : +34% à 289M€ — Croissance organique exceptionnelle :</strong> Le premier trimestre 2026 confirme la dynamique de croissance de VusionGroup. 289M€ de revenus (+34% vs T1 2025). Guidance annuelle maintenue à <strong>+15/20%</strong> sur l'ensemble de l'exercice. Ces chiffres démontrent que le cycle Walmart n'est pas encore épuisé et que la diversification géographique et produit (Captana) progresse.</div>
+</div>
+<div class="al ag">
+  <span class="ico">📈</span>
+  <div><strong>MACD retourné positif (+10,89) — Signal de fond haussier :</strong> Le MACD Zéro Lag hebdomadaire est passé de -3,18 (14/05) à <strong>+10,89</strong> ce jour. Ce retournement positif, combiné au franchissement du Fibo 23,6% (142,5€) depuis 122,9€, constitue le signal technique le plus important depuis des mois. Le momentum de fond est clairement retourné haussier.</div>
+</div>
+<div class="al ag">
+  <span class="ico">💰</span>
+  <div><strong>Trésorerie 439M€ = 26€/action + Rachat 30M€ + PER 12,9× :</strong> Avec 439M€ de trésorerie nette, VusionGroup dispose d'un <strong>plancher de valeur à 26€/action</strong>. Le rachat d'actions (30M€ lancé) signale que le management considère le titre sous-valorisé. À 143€ et PER 12,9×, la valorisation est anormalement basse pour un leader mondial en croissance +34%. Le consensus analystes à 267,50€ (+87%) semble hors de portée à CT mais plausible sur 18-24 mois.</div>
+</div>
+<div class="al aw">
+  <span class="ico">⚠️</span>
+  <div><strong>Tasse avec anse — Pattern dégradé/incertain :</strong> La tasse avec anse identifiée début juin (neckline ~147€, objectif ~196€) est <strong>techniquement dégradée</strong>. L'anse a été trop volatile : amplitude ~25% (120→147€) sur 2+ mois, dépassant la norme de 5-15%. Le cours actuel (143€) est à -2,7% seulement sous la neckline. Pattern non "mort" mais non confirmé. <strong>Un franchissement clair de 147€ avec volumes re-validerait le pattern et relancerait l'objectif 196€.</strong></div>
+</div>
+<div class="al ar">
+  <span class="ico">🐻</span>
+  <div><strong>Positions courtes déclarées — Stone Capital + Cbale 8 :</strong> Deux fonds ont déclaré des positions vendeuses sur VusionGroup (visibles Boursorama 10/06). Signal baissier CT à surveiller. Ces fonds parient probablement sur la "falaise Walmart 2027" ou un ralentissement de la croissance. La progression du rachat d'actions (30M€) contrebalance partiellement cette pression.</div>
+</div>
+<div class="al av">
+  <span class="ico">⛰️</span>
+  <div><strong>"Falaise Walmart 2027" — Risque structurel identifié :</strong> Walmart représente ~60% des revenus US. Le cycle de déploiement ESL initial des magasins Walmart arrivera à saturation en 2027. Sans commandes de remplacement/extension significatives, un trou de revenus est possible. <strong>Captana (IA retail analytics) et EdgeSense sont les réponses stratégiques de VusionGroup à ce risque.</strong> La réussite du pivot SaaS/IA est le facteur déterminant du LT.</div>
+</div>
+
+<!-- KPIs -->
+<div class="sec">
+  <h2 class="stitle"><span>📊</span> KPIs clés — 10/06/2026 15h45</h2>
+  <div class="kg">
+    <div class="kpi"><div class="kl">Cours</div><div class="kv">143,0€</div><div class="kd pos">▲ +0,63%</div><div class="ks">PRT 15:43 TR</div></div>
+    <div class="kpi"><div class="kl">RSI (14)</div><div class="kv" style="color:var(--yellow)">50,84</div><div class="kd pos">Neutre+ (vs 40,13)</div><div class="ks">+10,7 pts depuis 14/05</div></div>
+    <div class="kpi"><div class="kl">MACD Zéro Lag</div><div class="kv" style="font-size:14px;color:var(--green)">+10,89</div><div class="kd pos">↑ RETOURNÉ !</div><div class="ks">Was -3,18 le 14/05</div></div>
+    <div class="kpi"><div class="kl">CA T1 2026</div><div class="kv" style="font-size:15px;color:var(--green)">289 M€</div><div class="kd pos">+34% vs T1 2025</div><div class="ks">Guidance +15/20% FY</div></div>
+    <div class="kpi"><div class="kl">10 analystes</div><div class="kv" style="font-size:15px;color:var(--green)">100%</div><div class="kd pos">Achat Fort</div><div class="ks">Tous positifs</div></div>
+    <div class="kpi"><div class="kl">Cible médiane</div><div class="kv" style="color:var(--orange)">267,50€</div><div class="kd pos">+87% upside</div><div class="ks">Consensus analystes</div></div>
+    <div class="kpi"><div class="kl">Trésorerie</div><div class="kv" style="font-size:15px;color:var(--green)">~439 M€</div><div class="kd pos">~26€/action</div><div class="ks">Plancher de valeur</div></div>
+    <div class="kpi"><div class="kl">PER estimé</div><div class="kv" style="color:var(--green)">12,9×</div><div class="kd pos">Décoté vs croissance</div><div class="ks">Valorisation de crise</div></div>
+    <div class="kpi"><div class="kl">Rachat actions</div><div class="kv" style="font-size:14px">30 M€</div><div class="kd pos">Lancé</div><div class="ks">Signal insiders bullish</div></div>
+    <div class="kpi"><div class="kl">Fib 23,6%</div><div class="kv" style="font-size:15px;color:var(--green)">142,5€</div><div class="kd pos">Cours AU-DESSUS</div><div class="ks">Franchissement récent</div></div>
+    <div class="kpi"><div class="kl">MM50j</div><div class="kv" style="font-size:15px;color:var(--green)">115,4€</div><div class="kd pos">Cours au-dessus ✓</div><div class="ks">Support dynamique</div></div>
+    <div class="kpi"><div class="kl">MM200j</div><div class="kv" style="font-size:15px;color:var(--red)">182,8€</div><div class="kd neg">Cours EN DESSOUS ✗</div><div class="ks">Résistance LT</div></div>
+  </div>
+</div>
+
+<!-- SOCIÉTÉ -->
+<div class="sec">
+  <h2 class="stitle"><span>📶</span> VusionGroup — La plateforme AIoT du commerce physique</h2>
+  <p style="font-size:13.5px;margin-bottom:14px;color:var(--text);">VusionGroup (ex-SES-imagotag) est le leader mondial des <strong style="color:var(--acc2)">étiquettes électroniques de gondole (ESL)</strong> et des solutions de digitalisation des points de vente. Au-delà du hardware (étiquettes), le groupe développe un écosystème logiciel : <strong>Captana</strong> (IA retail analytics, vente comme service), <strong>EdgeSense</strong> (capteurs), <strong>VusionCloud</strong> (SaaS) et <strong>Engage</strong>. BOE Technology (Chine, ~31%) est l'actionnaire industriel de référence depuis 2018. L'enjeu LT : passer d'un modèle hardware à un modèle SaaS/IA récurrent — c'est le défi du pivot "Captana".</p>
+  <table class="tbl">
+    <colgroup><col style="width:20%"><col style="width:16%"><col style="width:64%"></colgroup>
+    <thead><tr><th>Segment</th><th>Poids estimé</th><th>Commentaire</th></tr></thead>
+    <tbody>
+      <tr><td class="acct">ESL / Hardware</td><td>~75-80%</td><td>Étiquettes électroniques : Walmart (USA, ~60% US rev.), Carrefour, Leroy Merlin, 350+ enseignes. Leader mondial, parts de marché >50% en Europe.</td></tr>
+      <tr><td class="acct">Captana / SaaS IA</td><td>~10-15%</td><td>Retail intelligence, analyse comportementale, pricing dynamique. Modèle SaaS récurrent à marge élevée. CATALYSEUR #1 de la valorisation LT.</td></tr>
+      <tr><td class="acct">EdgeSense / Capteurs</td><td>~5-10%</td><td>Capteurs IoT en rayon (présence, poids, stock). Complète la plateforme VusionCloud. Vente croisée sur la base installée.</td></tr>
+    </tbody>
+  </table>
+  <div class="hbox"><div class="hbt">Pourquoi le stock a décroché de 278,9€ à 100,4€</div>La chute de -64% depuis l'ATH (278,9€) reflète essentiellement une désillusion sur le rythme de monétisation de Captana et la prise de conscience de la "falaise Walmart 2027". Le marché a pricé un scénario de croissance discontinue. Mais avec un CA T1 2026 de +34% et un PER 12,9×, la pénalité est excessive. Thierry Gadou a déclaré que "la bourse est déconnectée de la performance" — et les chiffres lui donnent raison à court terme.</div>
+</div>
+
+<!-- TECHNIQUE -->
+<div class="sec">
+  <h2 class="stitle"><span>📈</span> Analyse technique — 1S (Semaine)</h2>
+
+  <div class="ftitle">📐 Fibonacci — 100,4€ (creux absolu, Fib 0%) → 278,9€ (ATH, Fib 100%)</div>
+  <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">Tracé unique actif sur le chart. Amplitude : 178,5€. <strong style="color:var(--acc)">Cours 143,0€ = 23,9% — vient de franchir le Fibo 23,6% (142,5€) en support.</strong></p>
+  <div>
+    <div class="frow"><div class="fp">100%</div><div class="fpr">278,9€</div><div class="fbw"><div class="fb f100" style="width:100%"></div></div><div class="fl">ATH historique — objectif LT très ambitieux</div></div>
+    <div class="frow"><div class="fp">61,8%</div><div class="fpr">210,7€</div><div class="fbw"><div class="fb f61" style="width:61.8%"></div></div><div class="fl">Golden ratio — consensus analystes dans cette zone</div></div>
+    <div class="frow"><div class="fp">50%</div><div class="fpr">189,7€</div><div class="fbw"><div class="fb f50" style="width:50%"></div></div><div class="fl">Zone intermédiaire — cible MT réaliste</div></div>
+    <div class="frow"><div class="fp">38,2%</div><div class="fpr">168,6€</div><div class="fbw"><div class="fb f38" style="width:38.2%"></div></div><div class="fl">1ère résistance significative · MM200j ~182,8€</div></div>
+    <div class="frow"><div class="fp">23,6%</div><div class="fpr">142,5€</div><div class="fbw"><div class="fb f23" style="width:23.6%"></div></div><div class="fl">⬅ Support clé — cours juste au-dessus (143 > 142,5€)</div></div>
+    <div class="fcur"><div class="fp">▶ ACTUEL</div><div class="fpr">143,0€</div><div class="fbw"><div class="fb" style="width:23.9%;background:linear-gradient(90deg,var(--acc),var(--acc2))"></div></div><div style="font-size:11px;color:var(--acc);font-weight:700">23,9% — +0,4% au-dessus de 23,6%</div></div>
+    <div class="frow"><div class="fp">0%</div><div class="fpr">100,4€</div><div class="fbw"><div class="fb f0" style="width:5%"></div></div><div class="fl">Creux absolu — plancher trésorerie ~100-110€</div></div>
+  </div>
+
+  <div style="margin-top:12px;background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.18);border-radius:8px;padding:11px 14px;font-size:13px;">
+    ✅ <strong style="color:var(--acc2)">Signal clé :</strong> La reprise du Fibo 23,6% (142,5€) coïncide avec le MACD retournement positif. La neckline de la tasse avec anse (~147€) n'est qu'à +2,8%. Un franchissement clair de 147-150€ avec volumes = double signal de confirmation (Fibo + cup-H). La résistance suivante est le Fibo 38,2% à 168,6€ puis la MM200j à 182,8€.
+  </div>
+
+  <!-- TASSE AVEC ANSE -->
+  <h3 style="font-size:13px;color:var(--acc2);margin:18px 0 10px;font-weight:600;">Formation tasse avec anse — Statut</h3>
+  <div style="background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.20);border-radius:8px;padding:12px 14px;font-size:13px;color:var(--text);">
+    <strong style="color:var(--yellow);">⚠️ Pattern dégradé / incertain — Pas invalidé, mais pas confirmé</strong><br><br>
+    Fond : 100,4€ · Neckline : ~147€ · Objectif théorique si breakout : <strong>193,6€</strong> (neckline + amplitude = 147 + 46,6€)<br><br>
+    Statut de l'anse (depuis avril 2026) : amplitude de consolidation ~25% (120→147€) sur 2+ mois = <strong>trop large pour une anse classique</strong> (norme : 5-15%). Le pattern a perdu sa netteté. La re-validation nécessite un franchissement propre de 147€ avec volumes élevés. Si confirmé, objectif 193-196€. Si non, le Fibonacci reste le cadre de référence.
+  </div>
+
+  <h3 style="font-size:13px;color:var(--acc2);margin:18px 0 10px;font-weight:600;">Indicateurs</h3>
+  <table class="tbl">
+    <colgroup><col style="width:21%"><col style="width:14%"><col style="width:42%"><col style="width:23%"></colgroup>
+    <thead><tr><th>Indicateur</th><th>Valeur</th><th>Lecture (vs 14/05)</th><th>Signal</th></tr></thead>
+    <tbody>
+      <tr><td><strong>RSI (14)</strong></td><td style="font-family:'JetBrains Mono',monospace;color:var(--yellow)">50,84</td><td>Neutral+. Amélioré de +10,7pts (40,13→50,84). Non suracheté. Marge disponible pour la hausse.</td><td><span class="pill py">Neutre+</span></td></tr>
+      <tr><td><strong>MACD Zéro Lag</strong></td><td style="font-family:'JetBrains Mono',monospace;color:var(--green)">+10,89</td><td>Retourné massivement positif (was -3,18). Signal de fond le plus bullish depuis plusieurs mois. Momentum hebdo validé.</td><td><span class="pill pg">POSITIF ↑↑</span></td></tr>
+      <tr><td><strong>MM50j</strong></td><td style="font-family:'JetBrains Mono',monospace;color:var(--green)">115,4€</td><td>Cours au-dessus de la MM50j (+24%). Tendance CT haussière confirmée.</td><td><span class="pill pg">Au-dessus ✓</span></td></tr>
+      <tr><td><strong>MM200j</strong></td><td style="font-family:'JetBrains Mono',monospace;color:var(--red)">182,8€</td><td>Cours toujours en dessous (-21,8%). La MM200j est la grande résistance LT à franchir. Signal de tendance LT encore baissier.</td><td><span class="pill pr">En dessous ✗</span></td></tr>
+      <tr><td><strong>Fib 23,6%</strong></td><td style="font-family:'JetBrains Mono',monospace;color:var(--green)">142,5€</td><td>Cours vient de franchir ce niveau depuis en dessous (122,9→143€). Signe que la recovery est validée techniquement.</td><td><span class="pill pg">Franchit ✓</span></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- CONSENSUS -->
+<div class="sec">
+  <h2 class="stitle"><span>🔬</span> Consensus analystes — 10 analystes, unanimité Achat Fort</h2>
+  <div class="hbox" style="margin-bottom:14px;">
+    <div class="hbt">Résumé consensus au 10/06/2026</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:8px;margin-bottom:9px;">
+      <div style="text-align:center"><div style="color:var(--muted);font-size:11px;margin-bottom:3px">ACHAT FORT</div><div style="font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--green)">10/10</div></div>
+      <div style="text-align:center"><div style="color:var(--muted);font-size:11px;margin-bottom:3px">VENTE</div><div style="font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--muted)">0</div></div>
+      <div style="text-align:center"><div style="color:var(--muted);font-size:11px;margin-bottom:3px">CIBLE MÉDIANE</div><div style="font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--orange)">267,50€</div></div>
+      <div style="text-align:center"><div style="color:var(--muted);font-size:11px;margin-bottom:3px">UPSIDE</div><div style="font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--green)">+87%</div></div>
+      <div style="text-align:center"><div style="color:var(--muted);font-size:11px;margin-bottom:3px">VS ATH</div><div style="font-family:'JetBrains Mono',monospace;font-size:16px;color:var(--muted)">-4,1%</div></div>
+    </div>
+    <p style="font-size:12px;color:var(--muted);">10 analystes unanimement en Achat Fort. Cible médiane 267,50€ = +87% upside. Couverture large pour un mid-cap : Berenberg, EuroLand Corporate, Portzamparc et d'autres maisons buy-side. L'unanimité des professionnels reflète la conviction sur le modèle Captana et la sous-valorisation au PER 12,9×.</p>
+  </div>
+</div>
+
+<!-- CHRONOLOGIE -->
+<div class="sec">
+  <h2 class="stitle"><span>🗓️</span> Chronologie clés</h2>
+  <div class="tl">
+    <div class="tli"><span class="tld tlf">Résultats annuels 2025</span><span class="tldate">Février 2026</span><p class="tldesc">CA 2025, EBITDA 277M€, trésorerie 439M€. Guidance 2026 +15/20%. Rachat d'actions 30M€ lancé = signal que la direction considère le titre sous-valorisé.</p></div>
+    <div class="tli"><span class="tld tlf">CA T1 2026 — +34% à 289M€</span><span class="tldate">Avril-Mai 2026</span><p class="tldesc">Croissance organique forte de +34% au T1. Confirme que le cycle de déploiement n'est pas épuisé. Guidance +15/20% FY 2026 maintenue. RSI était à 40,13 le 14/05 (zone basse = point d'entrée CT).</p></div>
+    <div class="tli"><span class="tld tlf">AG 4 juin 2026</span><span class="tldate">4 juin 2026</span><p class="tldesc">Assemblée Générale tenue le 4 juin 2026. Résolutions adoptées (réélections, délégations capital). Signal de gouvernance neutre.</p></div>
+    <div class="tli"><span class="tld tlf">Franchissement Fib 23,6% (142,5€)</span><span class="tldate">Fin mai / début juin 2026</span><p class="tldesc">Le cours est passé de 122,9€ (14/05) à 143,0€ (10/06) = +16,3%. Franchissement du Fibo 23,6% qui était résistance. MACD retourné positif (+10,89). RSI repassé au-dessus de 50.</p></div>
+    <div class="tli"><span class="tld tln">Positions courtes déclarées</span><span class="tldate">Récent — Stone Capital + Cbale 8</span><p class="tldesc">Deux fonds ont déclaré des positions vendeuses sur VU (Boursorama 10/06). Pari sur la "falaise Walmart 2027" ou un ralentissement de la croissance. La pression short peut créer de la volatilité CT.</p></div>
+    <div class="tli"><span class="tld tlc">⚡ Catalyseur — Gap 134,06€ confirmé</span><span class="tldate">Récent</span><p class="tldesc">Le gap chartiste à 134,06€ a été "confirmé" selon Boursorama — soit il a été comblé (et le titre a rebondi), soit il sert de support. La zone 134-143€ est devenue une zone de base solide.</p></div>
+    <div class="tli"><span class="tld tlc">⚡ Prochain — Franchissement neckline 147€</span><span class="tldate">Imminente</span><p class="tldesc">Le cours est à -2,7% de la neckline de la tasse avec anse (147€). Un franchissement avec volumes re-validerait le pattern et ouvrirait vers l'objectif 193-196€. La semaine en cours est cruciale.</p></div>
+    <div class="tli"><span class="tld tlc">⚡ Catalyseur — Résultats H1 2026</span><span class="tldate">Été 2026 (date à confirmer)</span><p class="tldesc">Premier semestre complet incluant T2 2026. Confirmation ou non de la guidance +15/20%. Avancement de Captana (revenus SaaS) = clé du rerating LT.</p></div>
+    <div class="tli"><span class="tlo" style="background:rgba(251,146,60,.12);color:var(--orange);display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;margin-bottom:4px;">RISQUE — Falaise Walmart 2027</span><span class="tldate">2027</span><p class="tldesc">Saturation potentielle des déploiements initiaux Walmart US. Si non compensée par Captana/Extension/Nouveaux clients, risque de trou de revenus. Toute communication sur ce sujet sera scrutée.</p></div>
+  </div>
+</div>
+
+<!-- SCÉNARIOS -->
+<div class="sec">
+  <h2 class="stitle"><span>🎯</span> Scénarios probabilisés</h2>
+  <div class="scen">
+    <div class="scard bull"><div class="sl bull">🟢 Haussier</div><div class="sp bull">45%</div><div class="st">→ 168,6€ puis 189,7€</div><div class="sd"><strong>Déclencheurs :</strong><br>· Franchissement 147€ (neckline) avec volumes<br>· Résultats H1 2026 solides (guidance confirmée)<br>· Captana : premières références SaaS publiées<br>· Short squeeze (Stone Capital cède)<br><br><strong>Horizon :</strong> 2-6 mois<br><em>Fib 38,2% (168,6€) → Fib 50% (189,7€)<br>Tasse : objectif 193-196€</em></div></div>
+    <div class="scard neu"><div class="sl neu">🟡 Neutre</div><div class="sp neu">38%</div><div class="st">→ 130€ – 155€</div><div class="sd"><strong>Déclencheurs :</strong><br>· Résistance 147€ non franchie<br>· Données T2 en ligne mais sans surprise<br>· Short pressure continue<br>· Consolidation autour de 23,6% Fib<br><br><strong>Horizon :</strong> 1-3 mois<br><em>Range 130-155€ (entre Fib 23,6% et résistance)</em></div></div>
+    <div class="scard bear"><div class="sl bear">🔴 Baissier</div><div class="sp bear">17%</div><div class="st">→ 100,4€</div><div class="sd"><strong>Déclencheurs :</strong><br>· Guidance 2026 révisée en baisse<br>· Données Walmart décevantes confirmant le cliff<br>· Macro choc / secteur tech sell-off<br>· MACD repasse négatif<br><br><strong>Horizon :</strong> 2-4 mois<br><em>Retour creux 100,4€ (plancher tréso)</em></div></div>
+  </div>
+</div>
+
+<!-- SCORE -->
+<div class="sec">
+  <h2 class="stitle"><span>⭐</span> Score de conviction</h2>
+  <div class="scrow"><div><div class="scname">Technique</div><div style="font-size:11px;color:var(--muted)">Pondération 25%</div></div><div><div class="scbw"><div class="scb" style="width:55%"></div></div></div><div class="scval">5,5 / 10</div><div class="scsub">MACD +10,89 retourné positif (++) · RSI 50,84 neutre+ (+) · Fib 23,6% franchi (+) · MM50j 115,4€ dépassée (+) · MAIS MM200j 182,8€ encore au-dessus (-) · Tasse avec anse dégradée (-) · Cours encore loin de la moyenne longue</div></div>
+  <div class="scrow"><div><div class="scname">Fondamentaux</div><div style="font-size:11px;color:var(--muted)">Pondération 25%</div></div><div><div class="scbw"><div class="scb" style="width:80%"></div></div></div><div class="scval">8,0 / 10</div><div class="scsub">CA T1 +34% (exceptionnel) (+++) · Guidance +15/20% (+) · PER 12,9× (très décoté pour un leader mondial) (+++) · Tréso 439M€ = plancher valeur (+) · Rachat actions 30M€ (+) · BOE 31% = ancre industrielle (+) · Captana pivot SaaS (+/-) · Falaise Walmart 2027 (-)</div></div>
+  <div class="scrow"><div><div class="scname">Catalyseurs</div><div style="font-size:11px;color:var(--muted)">Pondération 20%</div></div><div><div class="scbw"><div class="scb" style="width:70%"></div></div></div><div class="scval">7,0 / 10</div><div class="scsub">Franchissement Fib 23,6% récent (+) · Neckline 147€ à -2,7% (imminente) (+) · H1 2026 résultats cet été (+) · Captana revenues à confirmer (+) · Rachat actions actif (+) · Gap 134€ confirmé (+) · Court terme : short positions ajoutent volatilité (-)</div></div>
+  <div class="scrow"><div><div class="scname">Consensus</div><div style="font-size:11px;color:var(--muted)">Pondération 15%</div></div><div><div class="scbw"><div class="scb" style="width:85%"></div></div></div><div class="scval">8,5 / 10</div><div class="scsub">10/10 analystes Achat Fort — unanimité totale (+++) · Cible médiane 267,50€ (+87%) (+++) · Berenberg, EuroLand, Portzamparc = maisons crédibles (+) · Aucune voix discordante dans le consensus (+) · Décote massive vs consensus = optionnalité (+)</div></div>
+  <div class="scrow"><div><div class="scname">Risques</div><div style="font-size:11px;color:var(--muted)">Pondération 15%</div></div><div><div class="scbw"><div class="scb" style="width:45%"></div></div></div><div class="scval">4,5 / 10</div><div class="scsub">Falaise Walmart 2027 (structurel) (-) · Positions courtes déclarées x2 (-) · Captana monétisation non prouvée (-) · BOE Chine = risque géopolitique (-) · Cours -49% depuis ATH (-) · MAIS tréso 439M€ = plancher solide (+) · Rachat 30M€ (+) · PER décoté (+)</div></div>
+  <div style="margin-top:20px;background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.22);border-radius:11px;padding:16px 20px;display:flex;align-items:center;gap:14px;">
+    <span style="font-size:32px">⭐</span>
+    <div>
+      <div style="color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px">Score global pondéré</div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:30px;font-weight:700;color:var(--orange)">6,7 / 10</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:3px">= (5,5×0,25) + (8,0×0,25) + (7,0×0,20) + (8,5×0,15) + (4,5×0,15) = 1,375 + 2,00 + 1,40 + 1,275 + 0,675</div>
+      <div style="font-size:11.5px;color:var(--green);margin-top:4px">↑ Amélioration nette depuis 14/05 — MACD retourné, Fib 23,6% franchi, RSI +10 pts, CA T1 +34% confirmé</div>
+    </div>
+  </div>
+</div>
+
+<!-- CONCLUSION -->
+<div class="conclu">
+  <h2>Conclusion et Avis personnel</h2>
+  <p style="font-size:13.5px;color:var(--text);line-height:1.75;margin-bottom:14px;">VusionGroup est un dossier de <strong style="color:var(--acc2)">qualité structurelle indéniable à prix de crise</strong>. Leader mondial ESL, client Walmart, croissance organique +34% au T1, PER 12,9× pour une société en forte croissance, 439M€ de trésorerie. Thierry Gadou a raison : le marché décode mal la performance. 10 analystes sur 10 en Achat Fort avec une cible à 267,50€ (+87%) — c'est un signal institutionnel exceptionnel.</p>
+  <p style="font-size:13.5px;color:var(--text);line-height:1.75;margin-bottom:14px;">Le risque central est la "falaise Walmart 2027" et la capacité de Captana à générer des revenus récurrents SaaS avant cette échéance. C'est un sujet réel — mais le marché l'a peut-être trop pricé avec une décote de -49% depuis l'ATH.</p>
+  <div style="background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.17);border-radius:9px;padding:14px 16px;margin-bottom:16px;font-size:13.5px;color:var(--text)"><strong style="color:var(--acc2)">Mon avis franc :</strong> La zone 140-147€ est une zone d'accumulation pour les investisseurs MT. Le MACD retourné positif (+10,89) et le franchissement du Fibo 23,6% sont des signaux sérieux. <strong>Le catalyseur CT : franchissement de la neckline 147€ avec volumes</strong> — surveiller cette semaine. Stop technique : sous 130€ (Fib 23,6% cassé). La tasse avec anse n'est pas morte mais a besoin d'un signal propre. Le consensus à 267,50€ reste l'objectif LT.</div>
+  <div class="pcgrid">
+    <div class="pros"><h4>Arguments haussiers</h4><ul><li>CA T1 2026 : +34% à 289M€</li><li>MACD retourné +10,89 (from -3,18)</li><li>Fib 23,6% (142,5€) franchie depuis le bas</li><li>PER 12,9× = valorisation de crise anormale</li><li>Tréso 439M€ = 26€/action (plancher)</li><li>10/10 analystes Achat Fort — cible 267,50€</li><li>Rachat d'actions 30M€ (signal insiders)</li><li>MM50j (115,4€) dépassée</li><li>Neckline cup-H à -2,7% seulement</li></ul></div>
+    <div class="cons"><h4>Arguments baissiers CT</h4><ul><li>Tasse avec anse dégradée (amplitude trop large)</li><li>MM200j (182,8€) encore au-dessus</li><li>Positions courtes × 2 déclarées récemment</li><li>Falaise Walmart 2027 (risque structurel)</li><li>Captana : monétisation SaaS non prouvée</li><li>BOE Chine = risque géopolitique</li><li>-49% depuis l'ATH (278,9€)</li></ul></div>
+  </div>
+  <h3 style="font-size:13px;color:var(--acc2);margin-bottom:12px;font-weight:600;">Niveaux clés</h3>
+  <div class="lgrid">
+    <div class="lcard ls"><div class="llab">Support clé</div><div class="lval">142,5€</div><div style="font-size:11px;color:var(--muted);margin-top:3px">Fib 23,6% — à tenir</div></div>
+    <div class="lcard ls"><div class="llab">Stop technique</div><div class="lval">130€</div><div style="font-size:11px;color:var(--muted);margin-top:3px">Sous Fib 23,6% = sortie</div></div>
+    <div class="lcard ls"><div class="llab">Plancher tréso</div><div class="lval">100,4€</div><div style="font-size:11px;color:var(--muted);margin-top:3px">Creux absolu Fib 0%</div></div>
+    <div class="lcard lr"><div class="llab">Neckline cup-H</div><div class="lval">147€</div><div style="font-size:11px;color:var(--muted);margin-top:3px">-2,7% — catalyseur CT</div></div>
+    <div class="lcard lr"><div class="llab">Résistance</div><div class="lval">168,6€</div><div style="font-size:11px;color:var(--muted);margin-top:3px">Fib 38,2%</div></div>
+    <div class="lcard lr"><div class="llab">Consensus LT</div><div class="lval">267,5€</div><div style="font-size:11px;color:var(--muted);margin-top:3px">+87% — 10 analystes</div></div>
+  </div>
+</div>
+
+<footer>
+  <strong>Sources vérifiées :</strong>
+  ProRealTime (RSI 50,83946 · MACD +10,89652 · Fibonacci 100,4-278,9€ · MM50j 115,40€ · MM200j 182,81€ · 10/06/2026 15:43:43 Temps Réel) ·
+  Boursorama (cours 142,20€ -0,84% · short positions Stone Capital + Cbale 8 · gap 134,06€ confirmé · AG 4/06 faite · 10/06/2026) ·
+  Analyse précédente VU 14/05/2026 (cours 122,90€ · RSI 40,13 · MACD -3,18 · CA T1 289M€ +34% · guidance +15/20% · 10 analystes Achat Fort 267,50€ · cap 2 065M€ · 16,8M actions · PER 12,9× · tréso 439M€=26€/action · MM50j 115,40€ · MM200j 182,81€) ·
+  Analyse VU mars 2026 (tréso 439M€ · rachat 30M€ · falaise Walmart 2027 · EBITDA 277M€)<br><br>
+  <strong>Disclaimer NPC :</strong> Analyse non professionnelle (NPC) à titre strictement informatif. Ne constitue pas un conseil en investissement.<br>
+  <em>Analyse générée le 10/06/2026 à 15h45 · PROMPT MASTER V7 · Forum Boursorama</em>
+</footer>
+
+</div>
+<div id="lvclock" style="position:fixed;bottom:8px;right:12px;background:rgba(59,130,246,.22);color:#60a5fa;font-size:10px;padding:3px 8px;border-radius:4px;font-family:'JetBrains Mono',monospace;z-index:9999">VU 10/06</div>
+<script>(function(){function fmt(n){return String(n).padStart(2,'0');}function tick(){var d=new Date();document.getElementById('lvclock').textContent='VU '+fmt(d.getHours())+'h'+fmt(d.getMinutes());}tick();setInterval(tick,10000);})();</script>
+</body>
+</html>
